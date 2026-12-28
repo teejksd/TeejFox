@@ -1,0 +1,61 @@
+{
+  "name": "teejfox",
+  "version": "3.0.0",
+  "description": "TeejFox media library and player",
+  "main": "dist/main.js",
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "pack": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "test": "npm run build && node catalog-test.cjs && node test.cjs && electron . --library-test"
+  },
+  "keywords": [],
+  "author": "TeejFox Community",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "hls.js": "^1.7.5"
+  },
+  "productName": "TeejFox",
+  "build": {
+    "appId": "community.sweetfox.desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "index.html",
+      "ui.js",
+      "icon.png",
+      "feed.json",
+      "easylist.txt",
+      "library.*",
+      "player.*",
+      "Afterglow.webm",
+      "node_modules/hls.js/dist/hls.min.js",
+      "discover.*",
+      "shell.*",
+      "social.*"
+    ],
+    "win": {
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createStartMenuShortcut": true,
+      "createDesktopShortcut": true,
+      "artifactName": "TeejFox-Setup.exe"
+    },
+    "compression": "normal"
+  }
+}

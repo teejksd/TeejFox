@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' https:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TeejFox Library</title>
+    <link rel="stylesheet" href="library.css" />
+    <script src="library.js" defer></script>
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="folder" viewBox="0 0 24 24">
+          <path
+            d="M3 18V6a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v1H6l-3 8a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2l2-8h-2"
+          />
+        </symbol>
+        <symbol id="link" viewBox="0 0 24 24">
+          <path
+            d="m9 15 6-6m-5 0 4-4a4 4 0 1 1 6 6l-4 4M8 9l-4 4a4 4 0 0 0 6 6l4-4"
+          />
+        </symbol>
+        <symbol id="heart" viewBox="0 0 24 24">
+          <path d="M12 21 3.5 12C-1.3 6 6 0 12 6c6-6 13.3 0 8.5 6Z" />
+        </symbol>
+        <symbol id="searchIcon" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M6 4v16l14-8Z" />
+        </symbol>
+        <symbol id="edit" viewBox="0 0 24 24">
+          <path d="m4 15 12-12 5 5L9 20l-6 1Zm10-10 5 5" />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5v14" />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="sliders" viewBox="0 0 24 24">
+          <path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8ZM13 15h4v4h-4Z" />
+        </symbol>
+        <symbol id="pine" viewBox="0 0 24 80">
+          <path
+            d="M12 0 8 19l2-1-5 14 4-1-6 13 4-1-6 15 5-2-6 15 10-3v12h4V68l10 3-6-16 5 3-6-15 4 1-6-13 4 1-5-14 2 1Z"
+          />
+        </symbol>
+        <symbol id="landscape" viewBox="0 0 1280 530">
+          <defs>
+            <linearGradient id="sky" x1=".5" x2=".5" y2="1">
+              <stop stop-color="#211f3b" />
+              <stop offset=".35" stop-color="#9f4a55" />
+              <stop offset=".62" stop-color="#ff864c" />
+              <stop offset="1" stop-color="#ffb55c" />
+            </linearGradient>
+            <radialGradient id="glow">
+              <stop stop-color="#ffdd70" />
+              <stop offset=".36" stop-color="#ff9634" stop-opacity=".9" />
+              <stop offset="1" stop-color="#fd5e46" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="sun" x2="0" y2="1">
+              <stop stop-color="#fff0b9" />
+              <stop offset="1" stop-color="#ffb343" />
+            </linearGradient>
+            <linearGradient id="water" x2="0" y2="1">
+              <stop stop-color="#ff9559" />
+              <stop offset="1" stop-color="#743144" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h1280v530H0z" />
+          <circle cx="925" cy="241" r="365" fill="url(#glow)" />
+          <path
+            fill="#ffe4ac"
+            d="M680 50h2v2h-2zm91 49h3v3h-3zm75-58h1v2h-1zm238 40h2v2h-2zm87 31h2v2h-2zM960 73h2v2h-2zM604 115h2v2h-2zM1137 40h1v2h-1z"
+          />
+          <circle cx="925" cy="242" r="113" fill="url(#sun)" />
+          <path
+            fill="#ffb67b"
+            opacity=".55"
+            d="m663 214 103-6 19-8 66-2 41 4 38 2-75 3-47 7zm293-43 74-6 25-5 36 2 12-6 122 7-86 6zM520 150l107-11 25 5 80 7z"
+          />
+          <path
+            fill="#a94643"
+            d="M0 280 600 169l68 39 23-11 45 34 35-7 72 38 12-1 51 27 44-23 17 1 62-45 15 5 57-39 6 2 46-33 87 85 40 4v185H0Z"
+          />
+          <path
+            fill="#793047"
+            d="M0 245 536 185l109 42 66 58 36-10 61 19 57 2 56 29 93-39 41 2 32-30 76-34 33-33 84-34v255H0Z"
+          />
+          <path
+            fill="#46213c"
+            d="M0 160 540 231l95 57 43 13 47-6 96 45 55 13H0Zm1280 38-80 46-48 11-22 25-45 12-21 26-100 28-14 22h330Z"
+          />
+          <path fill="url(#water)" d="M0 344h1280v186H0z" />
+          <path
+            fill="#ffcf77"
+            d="M860 345h112l-22 4h-62zm-22 12 77-4 62 4-98 2zm58 7h50l52 3-93 2zm-35 17 88-4 19 4-60 2zm58 12 99 3-86 5-28-3zm-82 26 111-9 51 5zm72 12 117 4-48 3zm-220-49 55-3 36 4z"
+          />
+          <path
+            fill="#321b32"
+            d="M0 270 580 300 731 333 853 346 749 347 793 361 695 373 0 388Zm1280 0-134 31-60 39-67 10 125 4-69 14 205 17Z"
+          />
+          <path
+            fill="#191526"
+            d="m0 270 637 79 52 27 178 27-144 10 50 18H0Zm1280 46-123 40-36 19-103 10 120 16-68 19h210Z"
+          />
+          <g id="trees" fill="#12101c"></g>
+          <path
+            fill="#12101c"
+            d="M0 285 443 353 602 386 750 427 852 450 1027 462 1094 416 1280 374v156H0Z"
+          />
+          <g fill="#1d1221">
+            <path
+              d="M739 122q19 1 25 9 10-9 27-8-17 4-27 15-5-10-25-16Zm39-20q10 1 16 7 9-7 18-5-12 2-18 10-3-6-16-12Zm-78 42q14 0 20 7 9-7 18-4-10 0-18 9-6-7-20-12Z"
+            />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <header>
+        <nav aria-label="Library">
+          <button data-tab="home" aria-current="page">Home</button>
+          <button data-tab="movie">Movies</button>
+          <button data-tab="tv">TV shows</button>
+          <button data-tab="favorites">Favorites</button>
+          <button data-tab="history">History</button>
+        </nav>
+        <label class="search"
+          ><svg><use href="#searchIcon" /></svg
+          ><input
+            id="search"
+            type="search"
+            placeholder="Search library"
+            aria-label="Search library"
+            maxlength="200"
+        /></label>
+        <button id="add" class="primary" hidden>
+          <svg><use href="#plus" /></svg>Add
+        </button>
+      </header>
+      <section id="hero" hidden>
+        <svg
+          class="art"
+          viewBox="0 0 1280 530"
+          preserveAspectRatio="xMaxYMid slice"
+          aria-hidden="true"
+        >
+          <use href="#landscape" />
+        </svg>
+        <div class="hero-copy">
+          <span class="eyebrow" id="heroTag">Personal library</span>
+          <h1 id="heroTitle">Start your library</h1>
+          <p id="heroText">
+            Add movies and TV shows from your computer or a video link. Pick up
+            where you left off.
+          </p>
+          <div class="actions" id="heroActions"></div>
+        </div>
+      </section>
+      <div id="catalog"></div>
+      <footer>
+        <button id="site">
+          <img src="icon.png" alt="" />Open SweetFox<svg>
+            <use href="#arrow" />
+          </svg>
+        </button>
+        <button id="settings">
+          <svg><use href="#sliders" /></svg>Desktop settings
+        </button>
+      </footer>
+    </main>
+    <dialog id="addDialog">
+      <div class="heading">
+        <h2>Add to library</h2>
+        <button data-close aria-label="Close">
+          <svg><use href="#x" /></svg>
+        </button>
+      </div>
+      <button id="pick" class="chooser">
+        <svg><use href="#folder" /></svg>Choose video files<svg>
+          <use href="#arrow" />
+        </svg>
+      </button>
+      <button id="linkVideo" class="chooser">
+        <svg><use href="#link" /></svg>Add a video link<svg>
+          <use href="#arrow" />
+        </svg>
+      </button>
+    </dialog>
+    <dialog id="editor">
+      <form id="metadata">
+        <div class="heading">
+          <h2 id="editorTitle">Add a video link</h2>
+          <button type="button" data-close aria-label="Close">
+            <svg><use href="#x" /></svg>
+          </button>
+        </div>
+        <div class="line">
+          <label
+            >Type<select id="kind">
+              <option value="movie">Movie</option>
+              <option value="tv">TV episode</option>
+            </select></label
+          >
+          <label
+            ><span id="titleLabel">Title</span
+            ><input id="title" required maxlength="160"
+          /></label>
+        </div>
+        <div class="line" id="details" hidden>
+          <label>Show title<input id="series" maxlength="160" /></label>
+          <label
+            >Season<input
+              id="season"
+              type="number"
+              min="0"
+              max="9999"
+              value="1"
+          /></label>
+          <label
+            >Episode<input
+              id="episode"
+              type="number"
+              min="1"
+              max="9999"
+              value="1"
+          /></label>
+        </div>
+        <label
+          >Poster URL (optional)<input
+            type="url"
+            id="poster"
+            placeholder="https://…"
+            pattern="https://.+"
+            maxlength="2048"
+        /></label>
+        <h3>Playback sources</h3>
+        <p>
+          Use direct HTTPS video links you have permission to stream. Links are
+          saved locally.
+        </p>
+        <div id="sources"></div>
+        <div class="actions">
+          <button type="button" id="append">
+            <svg><use href="#plus" /></svg>Another link
+          </button>
+          <button type="button" id="attach">
+            <svg><use href="#folder" /></svg>Attach file
+          </button>
+        </div>
+        <div class="actions end">
+          <button type="button" id="remove">Remove title</button>
+          <button type="button" data-close>Cancel</button>
+          <button type="submit" class="primary" id="save">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="confirm">
+      <h2>Remove from library?</h2>
+      <p>
+        This clears the entry and its watch history. Files stay on your
+        computer.
+      </p>
+      <div class="actions end">
+        <button data-close>Cancel</button
+        ><button class="primary" id="delete">Remove</button>
+      </div>
+    </dialog>
+    <dialog id="choose">
+      <div class="heading">
+        <h2>Choose a source</h2>
+        <button data-close aria-label="Close">
+          <svg><use href="#x" /></svg>
+        </button>
+      </div>
+      <div id="options"></div>
+    </dialog>
+    <div id="toast" role="alert" hidden></div>
+  </body>
+</html>

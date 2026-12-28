@@ -1,0 +1,175 @@
+#boot {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    #301626 0%,
+    #130e17 36%,
+    #09090d 79%
+  );
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#boot .rise {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  font-size: clamp(50px, 7vw, 94px);
+  font-weight: 800;
+  letter-spacing: -0.064em;
+  animation: rise 2.6s ease-in-out forwards;
+}
+#boot img {
+  width: 1.6em;
+  animation: arrive 1.15s cubic-bezier(0.18, 0.84, 0.23, 1.16);
+  filter: drop-shadow(0 16px 38px #ff42173a);
+}
+#boot .rise > div:not(.flare) {
+  animation: word 0.74s 0.67s both cubic-bezier(0.17, 0.8, 0.3, 1);
+}
+#boot .flare {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, #ff7b3926, transparent 65%);
+  animation: flash 1.9s both;
+}
+#boot .beam {
+  height: 2px;
+  width: 120%;
+  background: linear-gradient(90deg, transparent, #ff773b, transparent);
+  margin-top: 20px;
+}
+#boot em {
+  color: #ff803c;
+}
+#dismiss {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  20%,
+  83% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.09);
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(40px) rotate(-68deg) scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+@keyframes flash {
+  0% {
+    transform: scale(0.3);
+  }
+  70% {
+    transform: scale(2);
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+select {
+  padding: 9px 12px;
+  background: #22232d;
+  color: white;
+  border: 1px solid #42424b;
+  border-radius: 8px;
+  font: inherit;
+}
+#recap {
+  padding: 22px;
+  background:
+    radial-gradient(ellipse at top right, #993d29, transparent 62%),
+    linear-gradient(135deg, #361b3c, #191426);
+}
+#recap .flex {
+  justify-content: space-between;
+  font-size: 18px;
+}
+#totals {
+  font-size: 26px;
+  letter-spacing: -1px;
+  margin: 10px 0;
+  font-weight: 650;
+}
+#leaders div {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    #ffab6040 var(--bar),
+    #ffffff09 var(--bar)
+  );
+}
+#keyControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 20px;
+}
+#keyControls button {
+  background: #32313a;
+  font-size: 13px;
+}
+#cinema.on {
+  color: var(--a);
+}
+#cinema {
+  font-size: 12px;
+}
+@media (max-width: 1020px) {
+  header button {
+    padding: 6px !important;
+  }
+  header strong {
+    margin-right: 3px;
+  }
+  #status {
+    max-width: 12vw;
+  }
+  header {
+    padding-left: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #boot * {
+    animation: none !important;
+  }
+}
+#seriesIntro {
+  background: #323239;
+  width: 80px;
+  padding: 9px;
+}

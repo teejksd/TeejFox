@@ -1,0 +1,17 @@
+node_modules/
+dist/
+release/
+test-profile/
+trial-*/
+*.log
+.env*
+*.pfx
+*.pem
+*.key
+*.token
+*.bak
+*.tmp
+preferences.json
+profiles.json
+viewing.json
+library.json

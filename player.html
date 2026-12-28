@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self' file: blob: data: https:; connect-src https:; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>TeejFox Player</title>
+    <link rel="stylesheet" href="player.css" />
+    <script src="player.js" defer></script>
+  </head>
+  <body>
+    <canvas
+      id="ambient"
+      width="56"
+      height="32"
+      aria-hidden="true"
+      hidden
+    ></canvas>
+    <video id="screen" preload="auto" playsinline></video>
+    <header>
+      <button id="back" data-icon="back" title="Back to library (Esc)"></button>
+      <div id="details">
+        <small id="eyebrow">NOW PLAYING</small>
+        <h1 id="title">TeejFox</h1>
+      </div>
+      <button id="intro" hidden>Skip intro</button
+      ><button id="next" hidden>
+        Next episode <span data-icon="next"></span>
+      </button>
+    </header>
+    <div id="middle">
+      <div id="loading" role="status" aria-label="Loading video"></div>
+      <button id="center" data-icon="play" title="Play" hidden></button>
+      <section id="problem" hidden>
+        <img src="icon.png" width="52" alt="" />
+        <h2 id="heading">Can’t play this video</h2>
+        <p id="reason"></p>
+        <div class="actions">
+          <button id="retry">Try again</button
+          ><button id="another">Switch source</button>
+        </div>
+      </section>
+      <div id="finish" hidden>
+        <button id="replay" data-icon="replay" title="Replay"></button
+        ><button id="upNext"></button
+        ><button id="cancelNext" hidden>Cancel</button>
+      </div>
+    </div>
+    <footer>
+      <div id="toast" aria-live="polite" hidden></div>
+      <div id="panel" hidden>
+        <section id="subs" hidden>
+          <h3>Subtitles</h3>
+          <button id="add">Load WebVTT file</button>
+          <label
+            >Show captions <input type="checkbox" id="enabled" disabled
+          /></label>
+          <label
+            >Size<select id="size">
+              <option value="2.5">Small</option>
+              <option value="3.5" selected>Medium</option>
+              <option value="4.5">Large</option>
+            </select></label
+          >
+          <label
+            >Color<select id="color">
+              <option value="#fff">White</option>
+              <option value="#ffea74">Yellow</option>
+              <option value="#98f2ff">Cyan</option>
+            </select></label
+          >
+          <label
+            >Dark background<input id="shade" type="checkbox" checked
+          /></label>
+        </section>
+        <section id="speeds" hidden><h3>Playback speed</h3></section>
+        <section id="preferences" hidden>
+          <h3>Playback</h3>
+          <label>Ambient glow<input id="glow" type="checkbox" /></label>
+          <label id="autoLabel"
+            >Play next episode<input id="autoNext" type="checkbox"
+          /></label>
+          <div class="divider">
+            <label>Audio gain<span id="level">100%</span></label>
+            <input
+              id="gain"
+              type="range"
+              min="100"
+              max="180"
+              value="100"
+              step="5"
+              aria-label="Audio gain"
+            />
+            <p id="gainNote">Moderates peaks with a compressor and limiter.</p>
+          </div>
+          <div class="divider" id="episodePrefs">
+            <h3>Skip intro</h3>
+            <label
+              >Series skip length<input
+                type="number"
+                min="1"
+                max="600"
+                value="85"
+                id="interval"
+            /></label>
+            <p>Enter seconds, or set exact times for this episode.</p>
+            <div id="markers">
+              <label
+                >From<input
+                  type="text"
+                  id="from"
+                  placeholder="0:00"
+                  maxlength="9"
+                  autocomplete="off"
+              /></label>
+              <label
+                >To<input
+                  type="text"
+                  id="to"
+                  placeholder="1:25"
+                  maxlength="9"
+                  autocomplete="off"
+              /></label>
+            </div>
+            <div class="actions">
+              <button id="clear">Clear</button
+              ><button id="set">Save times</button>
+            </div>
+            <p id="validation" role="status" hidden></p>
+          </div>
+        </section>
+        <section id="sources" hidden><h3>Video source</h3></section>
+      </div>
+      <div id="timeline">
+        <input
+          type="range"
+          id="seek"
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          aria-label="Playback position"
+          disabled
+        /><output hidden id="hover"></output>
+      </div>
+      <div id="tools">
+        <button id="play" data-icon="play" title="Play (Space)"></button>
+        <button id="prev" data-icon="prev" title="Back 10 seconds (←)"></button>
+        <button
+          id="skip"
+          data-icon="skip"
+          title="Forward 10 seconds (→)"
+        ></button>
+        <button id="sound" data-icon="sound" title="Mute (M)"></button>
+        <input
+          type="range"
+          id="volume"
+          min="0"
+          max="1"
+          step=".01"
+          value="1"
+          aria-label="Volume"
+        />
+        <div id="clock">
+          <span id="current">0:00</span> / <span id="duration">--:--</span>
+        </div>
+        <button data-panel="sources" id="source" title="Switch video source">
+          <span data-icon="layers"></span><span id="label">Source</span>
+        </button>
+        <button data-panel="speeds" id="speed" title="Playback speed">
+          1×
+        </button>
+        <button
+          data-panel="subs"
+          id="captions"
+          data-icon="cc"
+          title="Subtitles"
+        ></button>
+        <button
+          id="pip"
+          data-icon="pip"
+          title="Picture in picture (Ctrl P)"
+        ></button>
+        <button
+          data-panel="preferences"
+          id="preferencesButton"
+          data-icon="sliders"
+          title="Playback settings"
+        ></button>
+        <button id="cinema" data-icon="cinema" title="Cinema mode (T)"></button>
+        <button id="full" data-icon="full" title="Fullscreen (F)"></button>
+      </div>
+    </footer>
+  </body>
+</html>

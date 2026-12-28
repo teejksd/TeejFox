@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://image.tmdb.org 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="library.css" />
+    <link rel="stylesheet" href="discover.css" />
+    <script src="discover.js" defer></script>
+    <title>Discover · TeejFox</title>
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true">
+      <defs>
+        <symbol id="start" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M6 4v16l14-8Z" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path stroke-width="4" d="M8 5v14M16 5v14" />
+        </symbol>
+        <symbol id="add" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5v14" />
+        </symbol>
+        <symbol id="exit" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </symbol>
+        <symbol id="info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5m0-9v.5" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+          <path d="M4 12l5 5 11-11" />
+        </symbol>
+        <symbol id="prev" viewBox="0 0 24 24">
+          <path d="m15 5-7 7 7 7" />
+        </symbol>
+        <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol id="find" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </symbol>
+        <symbol id="shuffle" viewBox="0 0 24 24">
+          <path
+            d="M3 6h2q3 0 5 3m4 6q2 3 4 3h3m-3-3 3 3-3 3M3 18h2q4 0 7-6t6-6h3m-3-3 3 3-3 3"
+          />
+        </symbol>
+        <symbol id="profiles" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="9" r="3" />
+          <path d="M5 19q7-10 14 0" />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+        </symbol>
+        <symbol id="replay" viewBox="0 0 24 24">
+          <path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6" />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <header>
+        <nav aria-label="Browse">
+          <button id="all">Discover</button><button id="movie">Movies</button
+          ><button id="tv">TV shows</button
+          ><button id="saved">Watchlist</button>
+        </nav>
+        <form id="form" role="search">
+          <input
+            id="q"
+            type="search"
+            maxlength="120"
+            placeholder="Search movies and shows"
+            aria-label="Search movies and shows"
+          /><button aria-label="Search">
+            <svg><use href="#find" /></svg>
+          </button>
+        </form>
+        <button id="random" title="Pick a random title" disabled>
+          <svg><use href="#shuffle" /></svg><span>Surprise me</span>
+        </button>
+        <button
+          id="settings"
+          title="Profiles and settings"
+          aria-label="Profiles and settings"
+        >
+          <svg><use href="#profiles" /></svg>
+        </button>
+      </header>
+      <section
+        id="feature"
+        aria-label="Featured titles"
+        aria-roledescription="carousel"
+        hidden
+      >
+        <div id="images"></div>
+        <div id="copy">
+          <div class="kicker" id="headline">Spotlight</div>
+          <h1 id="name"></h1>
+          <div id="type"></div>
+          <div class="actions">
+            <button class="primary" id="play">
+              <svg><use href="#start" /></svg>Watch now
+            </button>
+            <button id="read">
+              <svg><use href="#info" /></svg>Details
+            </button>
+            <button id="save"></button>
+          </div>
+        </div>
+        <div id="pager">
+          <button id="spin"></button>
+          <div id="dots"></div>
+        </div>
+      </section>
+      <p id="message" role="status"></p>
+      <div id="results"></div>
+      <footer>
+        <label title="Load muted previews from YouTube on hover"
+          ><input type="checkbox" id="previews" />YouTube hover previews</label
+        >
+        <button id="refresh">
+          <svg><use href="#replay" /></svg>Refresh
+        </button>
+        <button id="more">Open SweetFox ↗</button>
+      </footer>
+    </main>
+    <dialog id="details" aria-labelledby="title">
+      <div id="art"></div>
+      <button id="close" aria-label="Close details" autofocus>
+        <svg><use href="#exit" /></svg>
+      </button>
+      <div id="text">
+        <h2 id="title"></h2>
+        <p id="meta"></p>
+        <div class="actions" id="commands"></div>
+        <p id="plot" role="status"></p>
+        <p id="cast"></p>
+        <form id="episodes" hidden>
+          <label
+            >Season<input
+              id="season"
+              required
+              type="number"
+              min="1"
+              max="9999"
+              list="seasons"
+          /></label>
+          <datalist id="seasons"></datalist>
+          <label
+            >Episode<input
+              id="episode"
+              required
+              type="number"
+              min="1"
+              max="9999"
+          /></label>
+          <button>
+            <svg><use href="#start" /></svg>Play episode
+          </button>
+        </form>
+      </div>
+    </dialog>
+  </body>
+</html>

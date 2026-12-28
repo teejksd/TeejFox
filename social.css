@@ -1,0 +1,85 @@
+#socialPanel section {
+  padding: 16px 20px;
+}
+#socialPanel .tf-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#socialPanel #tf-state {
+  color: var(--a);
+  font-size: 12px;
+  margin-right: auto;
+}
+#socialPanel p {
+  margin: 8px 0 12px;
+  color: #c0bfca;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#socialPanel button:not(.primary) {
+  border: 1px solid #404049;
+}
+#socialPanel button[aria-pressed="true"] {
+  color: var(--a);
+  border-color: var(--a);
+}
+#socialPanel button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#socialPanel small {
+  line-height: 1.5;
+  margin-top: 8px;
+}
+#socialPanel #tf-output,
+#socialPanel #tf-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+#socialPanel textarea {
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+  resize: vertical;
+  background: #101014;
+  color: #efeff7;
+  border: 1px solid #403d49;
+  border-radius: 8px;
+  font:
+    12px Consolas,
+    monospace;
+  user-select: text;
+}
+#socialPanel textarea:focus {
+  outline: 1px solid var(--a);
+}
+#socialPanel .tf-peer,
+#socialPanel #tf-list {
+  border-top: 1px solid #383843;
+  padding-top: 14px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+#socialPanel #tf-rows {
+  padding: 0;
+  list-style: none;
+  max-height: 175px;
+  overflow: auto;
+}
+#socialPanel #tf-rows button {
+  text-align: left;
+  border: none;
+  cursor: pointer;
+  color: var(--a);
+}
+#socialPanel #tf-msg:empty,
+#socialPanel #tf-time:empty {
+  display: none;
+}
+#socialPanel #tf-msg {
+  color: var(--a);
+}
