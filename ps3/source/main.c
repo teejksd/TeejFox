@@ -184,7 +184,7 @@ static void flushSound(void){
 }
 static void shutdownEvent(u64 status,u64 param,void *data){
  if(status==SYSUTIL_EXIT_GAME)exiting=1;
- if(status==SYSUTIL_MENU_OPEN&&movie){paused=1;dirty=1;}
+ if(status==SYSUTIL_MENU_OPEN&&movie&&!live){paused=1;dirty=1;}
 }
 #else
 static void flushSound(void){}
@@ -322,4 +322,5 @@ int main(void){
  ioPadEnd();rsxFinish(ctx,0);return 0;
 #endif
 }
+
 
