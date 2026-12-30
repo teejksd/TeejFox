@@ -8,5 +8,6 @@ ICON0 := $(CURDIR)/assets/ICON0.PNG
 PKGFILES := $(CURDIR)/assets
 .PHONY: all
 all: TeejFox.pkg
-TeejFox.elf: source/main.c include/pl_mpeg.h include/font8x8_basic.h
-	ppu-gcc -std=gnu11 -O3 -mcpu=cell $(MACHDEP) -Iinclude $(LIBPSL1GHT_INC) $< $(LIBPSL1GHT_LIB) -lrsx -lgcm_sys -lsysutil -lio -laudio -lm -lrt -llv2 -o $@
+TeejFox.elf: source/main.c source/live.h include/pl_mpeg.h include/font8x8_basic.h
+	ppu-gcc -std=gnu11 -O3 -mcpu=cell $(MACHDEP) -Iinclude $(LIBPSL1GHT_INC) $< $(LIBPSL1GHT_LIB) -lrsx -lgcm_sys -lsysutil -lio -laudio -lnet -lm -lrt -llv2 -o $@
+

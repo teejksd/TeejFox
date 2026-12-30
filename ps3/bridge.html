@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><title>TeejFox | PS3</title>
+<style>body{font:19px/1.6 system-ui;background:#101017;color:#eee;max-width:640px;margin:10vh auto;padding:2em}strong,a,output{color:#ff8846}button{background:#ff8846;border:none;border-radius:12px;font:bold 17px system-ui;padding:15px 24px;cursor:pointer;margin:1em 1em 1em 0}button:disabled{opacity:.4}output{display:block}</style>
+<h1>Teej<strong>Fox</strong> &nbsp; / &nbsp; PS3</h1>
+<p>Open <a href="https://sweetfox.st/" target="_blank" rel="noreferrer">SweetFox</a> in another tab. Choose that tab below with tab audio enabled. Everything visible and audible in the shared tab will go to your console.</p>
+<button id="start">Share a tab</button><button id="halt" disabled>Stop sharing</button>
+<output id="msg">Waiting for a tab</output>
+<script>
+let stream,rec,id=0,busy=false,chain=Promise.resolve()
+const post=(path,body)=>fetch('/'+path,{method:'POST',headers:{'X-TeejFox':'1'},body})
+function stop(message){
+ stream?.getTracks().forEach(t=>t.stop());stream=null
+ if(rec?.state==='recording')rec.stop()
+ id=0;start.disabled=false;halt.disabled=true;msg.textContent=message
+ post('stop').catch(()=>{})
+}
+halt.onclick=()=>stop('Sharing stopped')
+start.onclick=async()=>{
+ start.disabled=true
+ try{
+ stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:24,width:960},audio:true,selfBrowserSurface:'exclude',surfaceSwitching:'exclude'})
+ if(stream.getVideoTracks()[0].getSettings().displaySurface!=='browser'||!stream.getAudioTracks().length)return stop('Choose a browser tab with tab audio enabled.')
+ stream.getTracks().forEach(t=>t.onended=()=>stop('Sharing ended'))
+ halt.disabled=false;msg.textContent='Ready. Select PC Live on the PS3.'
+ }catch(e){stop(e.message)}
+}
+setInterval(async()=>{
+ if(!stream||busy)return
+ busy=true
+ try{
+ const next=Number(await (await post('ready')).text())
+ if(!stream||next===id)return
+ if(rec?.state==='recording')rec.stop()
+ id=next
+ if(!next){msg.textContent='Disconnected. Select PC Live to reconnect.';return}
+ rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8,opus',videoBitsPerSecond:2500000})
+ rec.ondataavailable=e=>{
+ if(next!==id||!e.data.size)return
+ chain=chain.then(()=>next===id&&post('feed/'+next,e.data)).catch(()=>stop('Bridge disconnected'))
+ }
+ rec.onerror=()=>stop('Recording failed')
+ rec.start(150);msg.textContent='Streaming to your PS3. Control playback in the shared tab.'
+ }catch(e){stop(e.message)}finally{busy=false}
+},500)
+</script>

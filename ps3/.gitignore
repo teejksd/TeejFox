@@ -1,0 +1,7 @@
+*.key
+BRIDGE.TXT
+menu.raw
+build/
+*.pkg
+*.self
+*.elf

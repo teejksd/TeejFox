@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   ppu:
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -16,8 +16,8 @@ jobs:
           persist-credentials: false
       - name: Prepare PS3DEV
         run: |
-          curl --retry 3 -fsSL https://github.com/ps3dev/ps3dev/releases/download/nightly-2026-12-28/ps3dev-linux-X64.tar.gz -o /tmp/sdk.tar.gz
-          echo "d0160b732a991568ea13f94b53b72c12f84fa0d8d29c58e26de9ecec2150c4d5  /tmp/sdk.tar.gz" | sha256sum -c
+          curl --retry 3 -fsSL https://github.com/ps3dev/ps3dev/releases/download/nightly-2026-12-28/ps3dev-macos-ARM64.tar.gz -o /tmp/sdk.tar.gz
+          echo "4056660f7a38e029b7620367ffcf3d4c820eba724592442ad14670a2e340887c  /tmp/sdk.tar.gz" | shasum -a 256 -c
           mkdir /tmp/sdk
           tar -xzf /tmp/sdk.tar.gz -C /tmp/sdk
           root=$(dirname "$(find /tmp/sdk -name ppu_rules | head -1)")
@@ -47,3 +47,4 @@ jobs:
             ps3/TeejFox*.pkg
             ps3/TeejFox.elf
           if-no-files-found: error
+

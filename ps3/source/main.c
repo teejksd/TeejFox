@@ -76,10 +76,13 @@ static int compare(const void *a,const void *b){
  if(x->star!=y->star)return y->star-x->star;
  return strcasecmp(x->name,y->name);
 }
+#include "live.h"
 static void scan(void){
+ bridgeIP=0;
  count=sel=failed=0;dirty=1;
  for(int i=0;i<8&&count<MAX_ENTRIES-1;i++){
  char path[80];snprintf(path,sizeof(path),"/dev_usb%03d/TEEJFOX/",i);
+ if(!bridgeIP&&readBridge(path)){add("","PC Live",-2);list[count-1].star=2;list[count-1].at=0;}
  DIR *d=opendir(path);if(!d)continue;
  struct dirent *e;
  while(count<MAX_ENTRIES-1&&(e=readdir(d))){
@@ -94,7 +97,7 @@ static void scan(void){
 static void menu(void){
  box(0,0,W,H,0x0e0e16);mark(50,26,54);
  text(116,43,"Teej",3,0xf6f4fa,4);text(212,43,"Fox",3,0xff8040,3);
- text(646,48,"PS3  /  LOCAL",2,0xb8aebf,14);
+ text(646,48,bridgeIP?"PS3  /  LAN":"PS3  /  LOCAL",2,0xb8aebf,14);
  box(50,94,860,2,0x312739);
  int top=sel>4?sel-4:0;
  char temp[80];
@@ -102,15 +105,16 @@ static void menu(void){
  for(int i=top;i<top+6&&i<count;i++){
  int y=153+(i-top)*49;
  box(50,y,520,43,sel==i?0xff8446:0x211f2c);
- snprintf(temp,sizeof(temp),"%c %.26s",list[i].star?'*':' ',list[i].name);
+ snprintf(temp,sizeof(temp),"%c %.26s",list[i].drive==-2?'>':list[i].star?'*':' ',list[i].name);
  text(61,y+14,temp,2,i==sel?0x170f15:0xededf5,29);
  if(list[i].at>1)text(534,y+14,">",2,i==sel?0x170f15:0xff8349,1);
  }
  box(594,149,316,291,0x221929);mark(703,168,96);
  Title *t=&list[sel];
- if(t->drive<0)strcpy(temp,"BUILT-IN SAMPLE");else snprintf(temp,sizeof(temp),"USB %03d",t->drive);
+ if(t->drive==-2)strcpy(temp,"PC BRIDGE");else if(t->drive<0)strcpy(temp,"BUILT-IN SAMPLE");else snprintf(temp,sizeof(temp),"USB %03d",t->drive);
  text(618,285,temp,2,0xff9756,17);
- if(failed){text(618,320,"Cannot play",2,0xffffff,16);text(618,349,"Use MPEG-1",2,0xffffff,16);}
+ if(t->drive==-2){text(618,320,failed?"Check PC bridge":"Live stream",2,0xffffff,17);text(618,350,"X Connect",2,0xada5be,17);}
+ else if(failed){text(618,320,"Cannot play",2,0xffffff,16);text(618,349,"Use MPEG-1",2,0xffffff,16);}
  else if(t->at>1){snprintf(temp,sizeof(temp),"Resume %02d:%02d",(int)t->at/60,(int)t->at%60);text(618,320,temp,2,0xffffff,17);text(618,351,"Square: Restart",2,0xccc2d5,16);}
  else {text(618,320,"Ready to play",2,0xffffff,17);text(618,350,"USB / TEEJFOX",2,0xada5be,17);}
  text(618,399,"MPEG-1  /  MP2",2,0xaaa3b7,17);
@@ -225,6 +229,7 @@ static void drawMovie(void){
  if(paused||overlay>now){
  int t=(int)plm_get_time(movie),end=(int)length;
  char info[100];snprintf(info,sizeof(info),"%s  %02d:%02d / %02d:%02d    X Pause   < > Seek   O Back",paused?"PAUSED":"PLAY",t/60,t%60,end/60,end%60);
+ if(live)strcpy(info,"PC LIVE    Control playback on PC    O Back");
  box(34,439,892,67,0x13131c);text(52,457,info,2,0xfff5ed,53);
  box(52,485,856,5,0x363343);if(end>0)box(52,485,856*(t>end?end:t)/end,5,0xff7e39);
  }
@@ -232,17 +237,18 @@ static void drawMovie(void){
 static void closeMovie(int ended){
  if(!movie)return;
  list[sel].at=ended?0:plm_get_time(movie);
- memory(&list[sel],1);plm_destroy(movie);movie=NULL;dirty=1;frameReady=0;flushSound();
+ if(!live)memory(&list[sel],1);else disconnectPC();live=0;plm_destroy(movie);movie=NULL;dirty=1;frameReady=0;flushSound();
 }
 static void startMovie(int fresh){
  Title *t=list+sel;
  failed=1;dirty=1;paused=0;frameReady=0;vw=vh=0;
- movie=plm_create_with_filename(t->path);
- if(!movie)return;
+ live=t->drive==-2;lost=0;
+ movie=live?connectPC():plm_create_with_filename(t->path);
+ if(!movie){disconnectPC();live=0;return;}
  if(!plm_has_headers(movie)||plm_get_width(movie)>W||plm_get_height(movie)>H||!plm_get_width(movie)){
- plm_destroy(movie);movie=NULL;return;
+ plm_destroy(movie);movie=NULL;disconnectPC();live=0;return;
  }
- length=plm_get_duration(movie);if(!isfinite(length)||length<0||length>86400)length=0;
+ length=live?0:plm_get_duration(movie);if(!isfinite(length)||length<0||length>86400)length=0;
  plm_set_video_decode_callback(movie,video,NULL);
  if(audioOK&&plm_get_num_audio_streams(movie)&&plm_get_samplerate(movie)==48000){
  plm_set_audio_decode_callback(movie,audio,NULL);plm_set_audio_lead_time(movie,0.025);
@@ -291,26 +297,28 @@ int main(void){
  if(pressed){dirty=1;failed=0;}
  if(pressed&1)sel=(sel+count-1)%count;
  if(pressed&2)sel=(sel+1)%count;
- if(pressed&16){list[sel].star^=1;memory(list+sel,1);}
+ if((pressed&16)&&list[sel].drive!=-2){list[sel].star^=1;memory(list+sel,1);}
  if(pressed&32)scan();
  if(pressed&8)break;
- if(pressed&(4|64|512)){startMovie(pressed&64);last=clockSec();}
+ if(pressed&(4|64|512)){if(list[sel].drive==-2){text(618,350,"Connecting...",2,0xff8846,16);show();}
+ startMovie(pressed&64);last=clockSec();overlay=last+3;}
  if(!movie&&dirty){menu();show();dirty=0;}
  }else{
  if(pressed&8){closeMovie(0);continue;}
- if(pressed&(4|512)){paused=!paused;flushSound();dirty=1;}
- if(pressed&128)jump(-10);
- if(pressed&256)jump(10);
+ if(!live&&(pressed&(4|512))){paused=!paused;flushSound();dirty=1;}
+ if(!live&&(pressed&128))jump(-10);
+ if(!live&&(pressed&256))jump(10);
  if(pressed)overlay=now+2;
  if(!paused&&elapsed>0)plm_decode(movie,elapsed>0.1?0.1:elapsed);
- if(plm_has_ended(movie)){closeMovie(1);continue;}
- if(now>saveAt){list[sel].at=plm_get_time(movie);memory(list+sel,1);saveAt=now+15;}
+ if(lost||plm_has_ended(movie)){closeMovie(1);continue;}
+ if(!live&&now>saveAt){list[sel].at=plm_get_time(movie);memory(list+sel,1);saveAt=now+15;}
  if(controls!=(paused||overlay>now)){dirty=1;controls=paused||overlay>now;}
  if(dirty&&frameReady){drawMovie();show();dirty=0;}
  }
  usleep(1500);
  }
  closeMovie(0);if(audioOK){audioPortStop(port);audioPortClose(port);audioQuit();}
+ if(network)netDeinitialize();
  ioPadEnd();rsxFinish(ctx,0);return 0;
 #endif
 }
