@@ -1,0 +1,30 @@
+name: PS3 homebrew
+on:
+  push:
+    branches: [ps3]
+    paths: ['ps3/**', '.github/workflows/ps3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ppu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Prepare PS3DEV
+        run: |
+          curl --retry 3 -fsSL https://github.com/ps3dev/ps3dev/releases/download/nightly-2026-12-28/ps3dev-linux-X64.tar.gz -o /tmp/sdk.tar.gz
+          echo "d0160b732a991568ea13f94b53b72c12f84fa0d8d29c58e26de9ecec2150c4d5  /tmp/sdk.tar.gz" | sha256sum -c
+          mkdir /tmp/sdk
+          tar -xzf /tmp/sdk.tar.gz -C /tmp/sdk
+          root=$(dirname "$(find /tmp/sdk -name ppu_rules | head -1)")
+          echo "PS3DEV=$root" >> "$GITHUB_ENV"
+          echo "PSL1GHT=$root" >> "$GITHUB_ENV"
+          printf '%s\n' "$root/bin" "$root/ppu/bin" "$root/spu/bin" >> "$GITHUB_PATH"
+          ls "$root/bin"
+          find "$root" -name 'lib*.a' | grep -E 'audio|jpeg|sdl|SDL|png|lv2'
+      - name: Check compiler
+        run: ppu-gcc --version
