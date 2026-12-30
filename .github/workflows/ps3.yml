@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   ppu:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -28,3 +28,22 @@ jobs:
           find "$root" -name 'lib*.a' | grep -E 'audio|jpeg|sdl|SDL|png|lv2'
       - name: Check compiler
         run: ppu-gcc --version
+
+      - name: Check native player core
+        working-directory: ps3
+        run: |
+          gcc -O2 -DHOST_TEST -Iinclude source/main.c -lm -o /tmp/check
+          /tmp/check
+      - name: Build console app
+        working-directory: ps3
+        run: |
+          make
+          file TeejFox.elf
+          ls -lh *.pkg
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: TeejFox-PS3
+          path: |
+            ps3/TeejFox*.pkg
+            ps3/TeejFox.elf
+          if-no-files-found: error
